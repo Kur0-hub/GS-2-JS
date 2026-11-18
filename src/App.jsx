@@ -1,28 +1,44 @@
 
+import { useState } from "react";
+
+import Header from "./components/layout/Header";
+import Sidebar from "./components/layout/Sidebar";
+import BottomNav from "./components/layout/BottomNav";
+import Dashboard from "./pages/Dashboard";
+
 export default function App() {
+  const [activePage, setActivePage] = useState("Dashboard");
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#F6F8F5] p-6">
-      <section className="w-full max-w-md rounded-3xl bg-white p-8 shadow-sm border border-gray-100">
-        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 text-green-800 font-bold text-2xl">
-          A
-        </div>
+    <div className="min-h-screen bg-[#F4F7F2]">
+      <Header onMenuClick={() => setMenuOpen(true)} />
 
-        <p className="text-xs font-bold tracking-widest text-green-700">
-          SMART AGRICULTURE
-        </p>
+      <div className="mx-auto flex min-h-[calc(100vh-64px)] max-w-[1600px]">
+        <Sidebar
+          active={activePage}
+          onNavigate={setActivePage}
+          open={menuOpen}
+          onClose={() => setMenuOpen(false)}
+        />
 
-        <h1 className="mt-2 text-4xl font-bold text-gray-900">
-          AgBli
-        </h1>
+        <main className="min-w-0 flex-1 px-4 py-6 pb-24 sm:px-6 md:px-8 md:pb-8">
+          {activePage === "Dashboard" ? (
+            <Dashboard />
+          ) : (
+            <section className="rounded-2xl bg-white p-6 shadow-sm">
+              <h1 className="text-xl font-bold text-[#173D2B]">
+                {activePage}
+              </h1>
+              <p className="mt-2 text-sm text-gray-500">
+                Esta seção será desenvolvida na próxima etapa.
+              </p>
+            </section>
+          )}
+        </main>
+      </div>
 
-        <p className="mt-3 text-gray-500">
-          Monitoramento inteligente para uma agricultura mais eficiente.
-        </p>
-
-        <div className="mt-7 rounded-xl bg-green-700 px-4 py-3 text-center font-semibold text-white">
-          Ambiente configurado
-        </div>
-      </section>
-    </main>
+      <BottomNav active={activePage} onNavigate={setActivePage} />
+    </div>
   );
 }
