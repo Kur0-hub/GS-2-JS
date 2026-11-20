@@ -17,6 +17,7 @@ export default function Dashboard() {
     selectedArea,
     setSelectedArea,
     addArea,
+    deleteArea,
   } = useAreas();
 
   const {
@@ -50,6 +51,7 @@ export default function Dashboard() {
               areas={areas}
               selected={selectedArea}
               onChange={setSelectedArea}
+              onDelete={deleteArea}
             />
           </div>
 

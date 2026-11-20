@@ -11,15 +11,27 @@ export function useAreas() {
   const [selectedArea, setSelectedArea] = useState("1");
 
   function addArea(name) {
+    const trimmedName = name.trim();
+
+    if (!trimmedName) return;
+
     const newArea = {
       id: crypto.randomUUID(),
-      name: name.trim(),
+      name: trimmedName,
     };
 
-    if (!newArea.name) return;
-
-    setAreas((currentAreas) => [...currentAreas, newArea]);
+    setAreas((current) => [...current, newArea]);
     setSelectedArea(newArea.id);
+  }
+
+  function deleteArea(areaId) {
+    if (areaId === "1" || areaId === "2") return;
+
+    setAreas((current) => current.filter((area) => area.id !== areaId));
+
+    if (selectedArea === areaId) {
+      setSelectedArea("1");
+    }
   }
 
   return {
@@ -27,5 +39,6 @@ export function useAreas() {
     selectedArea,
     setSelectedArea,
     addArea,
+    deleteArea,
   };
 }
