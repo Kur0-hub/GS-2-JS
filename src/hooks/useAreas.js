@@ -24,10 +24,26 @@ export function useAreas() {
     setSelectedArea(newArea.id);
   }
 
+  function editArea(areaId, newName) {
+    const trimmedName = newName.trim();
+
+    if (!trimmedName) return;
+
+    setAreas((current) =>
+      current.map((area) =>
+        area.id === areaId
+          ? { ...area, name: trimmedName }
+          : area
+      )
+    );
+  }
+
   function deleteArea(areaId) {
     if (areaId === "1" || areaId === "2") return;
 
-    setAreas((current) => current.filter((area) => area.id !== areaId));
+    setAreas((current) =>
+      current.filter((area) => area.id !== areaId)
+    );
 
     if (selectedArea === areaId) {
       setSelectedArea("1");
@@ -39,6 +55,7 @@ export function useAreas() {
     selectedArea,
     setSelectedArea,
     addArea,
+    editArea,
     deleteArea,
   };
 }
