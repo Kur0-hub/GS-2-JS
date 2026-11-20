@@ -16,7 +16,11 @@ export default function App() {
   const [activePage, setActivePage] = useState("Dashboard");
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const areaManager = useAreas();
+  const {
+    areas,
+    selectedArea,
+    setSelectedArea,
+  } = useAreas();
 
   function handleNavigate(page) {
     setActivePage(page);
@@ -26,14 +30,12 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F4F7F2]">
 
-      {/* Cabeçalho */}
       <Header
         onMenuClick={() => setMenuOpen(true)}
       />
 
       <div className="mx-auto flex min-h-[calc(100vh-64px)] max-w-[1600px]">
 
-        {/* Menu lateral */}
         <Sidebar
           active={activePage}
           onNavigate={handleNavigate}
@@ -41,40 +43,30 @@ export default function App() {
           onClose={() => setMenuOpen(false)}
         />
 
-        {/* Conteúdo principal */}
         <main className="min-w-0 flex-1 px-4 py-6 pb-24 sm:px-6 md:px-8 md:pb-8">
 
-          {/* Dashboard */}
           {activePage === "Dashboard" && (
-            <Dashboard
-              areaManager={areaManager}
-            />
+            <Dashboard />
           )}
 
-          {/* Áreas */}
           {activePage === "Áreas" && (
-            <Areas
-              {...areaManager}
-            />
+            <Areas />
           )}
 
-          {/* Sensores */}
           {activePage === "Sensores" && (
             <Sensors
-              areaId={areaManager.selectedArea}
-              areas={areaManager.areas}
+              areaId={selectedArea}
+              areas={areas}
             />
           )}
 
-          {/* Histórico */}
           {activePage === "Histórico" && (
             <History
-              areaId={areaManager.selectedArea}
-              areas={areaManager.areas}
+              areaId={selectedArea}
+              areas={areas}
             />
           )}
 
-          {/* Configurações */}
           {activePage === "Configurações" && (
             <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
               <p className="text-sm font-semibold uppercase tracking-wide text-green-700">
@@ -94,7 +86,6 @@ export default function App() {
         </main>
       </div>
 
-      {/* Navegação inferior */}
       <BottomNav
         active={activePage}
         onNavigate={handleNavigate}
