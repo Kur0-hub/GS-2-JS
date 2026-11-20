@@ -40,8 +40,12 @@ export function useSensors(areaId) {
   const [updatedAt, setUpdatedAt] = useState("");
 
   useEffect(() => {
-    const selectedData = demoData[areaId];
-
+    const selectedData = demoData[areaId] || {
+      temperature: 0,
+      airHumidity: 0,
+      soilHumidity: 0,
+      history: [],
+};
     setSensor(selectedData || null);
 
     setUpdatedAt(

@@ -1,10 +1,12 @@
 
-import { Thermometer, Droplets, Sprout } from "lucide-react";
+import { useState } from "react";
+import { Thermometer, Droplets, Sprout, Plus } from "lucide-react";
 
 import MetricCard from "../components/dashboard/MetricCard";
 import AreaSelector from "../components/dashboard/AreaSelector";
 import SensorChart from "../components/dashboard/SensorChart";
 import AlertPanel from "../components/dashboard/AlertPanel";
+import AddAreaModal from "../components/dashboard/AddAreaModal";
 
 import { useAreas } from "../hooks/useAreas";
 import { useSensors } from "../hooks/useSensors";
@@ -14,6 +16,7 @@ export default function Dashboard() {
     areas,
     selectedArea,
     setSelectedArea,
+    addArea,
   } = useAreas();
 
   const {
@@ -21,6 +24,8 @@ export default function Dashboard() {
     updatedAt,
     isDemo,
   } = useSensors(selectedArea);
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   if (!sensor) {
     return <p className="p-6 text-gray-500">Carregando dados...</p>;
@@ -39,12 +44,22 @@ export default function Dashboard() {
           </h1>
         </div>
 
-        <div className="w-full sm:w-80">
-          <AreaSelector
-            areas={areas}
-            selected={selectedArea}
-            onChange={setSelectedArea}
-          />
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+          <div className="w-full sm:w-64">
+            <AreaSelector
+              areas={areas}
+              selected={selectedArea}
+              onChange={setSelectedArea}
+            />
+          </div>
+
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="flex items-center justify-center gap-2 rounded-xl bg-green-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-green-800"
+          >
+            <Plus size={17} />
+            Adicionar área
+          </button>
         </div>
       </div>
 
@@ -110,6 +125,13 @@ export default function Dashboard() {
           ]}
         />
       </div>
+
+      {isModalOpen && (
+        <AddAreaModal
+          onClose={() => setIsModalOpen(false)}
+          onAdd={addArea}
+        />
+      )}
     </div>
   );
 }

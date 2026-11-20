@@ -7,12 +7,25 @@ const initialAreas = [
 ];
 
 export function useAreas() {
-  const [areas] = useState(initialAreas);
+  const [areas, setAreas] = useState(initialAreas);
   const [selectedArea, setSelectedArea] = useState("1");
+
+  function addArea(name) {
+    const newArea = {
+      id: crypto.randomUUID(),
+      name: name.trim(),
+    };
+
+    if (!newArea.name) return;
+
+    setAreas((currentAreas) => [...currentAreas, newArea]);
+    setSelectedArea(newArea.id);
+  }
 
   return {
     areas,
     selectedArea,
     setSelectedArea,
+    addArea,
   };
 }
